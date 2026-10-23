@@ -2,21 +2,95 @@
 
 [ext_resource type="PackedScene" uid="uid://gwunh0jnqjjk" path="res://addons/goldsrc_character_controller/scenes/Player.tscn" id="1_player"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.6616188, 0.6433797, 0.69014, 1)
+ground_bottom_color = Color(0.25957233, 0.117615946, 0.20865715, 1)
+ground_horizon_color = Color(0.6616188, 0.6433797, 0.69014, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+ssr_enabled = true
+ssao_enabled = true
+ssao_radius = 2.15
+ssao_intensity = 4.31
+ssao_detail = 1.32
+ssao_horizon = 0.29
+ssao_sharpness = 0.89
+ssao_light_affect = 0.46
+ssao_ao_channel_affect = 0.12
+
+[sub_resource type="GDScript" id="GDScript_ig7tw"]
+script/source = "extends Node
+
+@export var Ray: RayCast3D
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+"
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_uwau7"]
 size = Vector3(60, 2, 60)
 
 [sub_resource type="BoxMesh" id="BoxMesh_uwau7"]
 size = Vector3(60, 2, 60)
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uwau7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pil2d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0.91937596, 0.68220556, 0.5768098, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2xonl"]
+material = SubResource("StandardMaterial3D_ig7tw")
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+
 [node name="Main" type="Node3D" unique_id=569933963]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1340712666]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=499207722]
+transform = Transform3D(0.71447283, 0.39023373, -0.58072907, 0, 0.83001226, 0.5577451, 0.6996632, -0.3984937, 0.5930212, 0, 0.80050087, 0)
+shadow_enabled = true
+
 [node name="Player" parent="." unique_id=1413092475 instance=ExtResource("1_player")]
+script = SubResource("GDScript_ig7tw")
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=2090255563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9982405, 0)
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1952473304]
 shape = SubResource("BoxShape3D_uwau7")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=691762323]
 mesh = SubResource("BoxMesh_uwau7")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1862990397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7464687, 0.47078538, 1.6782562)
+mass = 0.1
+physics_material_override = SubResource("PhysicsMaterial_uwau7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=127389944]
+shape = SubResource("BoxShape3D_pil2d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=968997798]
+mesh = SubResource("BoxMesh_2xonl")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1012696937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7464687, 0.47078538, 0)
+visible = false
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1793790570]
+shape = SubResource("BoxShape3D_pil2d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1556145702]
+mesh = SubResource("BoxMesh_2xonl")

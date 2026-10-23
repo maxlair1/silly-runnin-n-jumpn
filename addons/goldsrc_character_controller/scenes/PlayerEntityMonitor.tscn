@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://tpvclehjvudv"]
+[gd_scene format=3 uid="uid://tpvclehjvudv"]
 
-[ext_resource type="Script" path="res://addons/goldsrc_character_controller/scripts/player_entity_monitor.gd" id="1_rycs3"]
+[ext_resource type="Script" uid="uid://dyj85nx2pnafy" path="res://addons/goldsrc_character_controller/scripts/player_entity_monitor.gd" id="1_rycs3"]
 
-[node name="Player Entity Monitor" type="Control" node_paths=PackedStringArray("GameInfo", "ControlsInfo", "ViewInfo", "BodyInfo")]
+[node name="Player Entity Monitor" type="Control" unique_id=1955287285 node_paths=PackedStringArray("GameInfo", "ControlsInfo", "ViewInfo", "BodyInfo", "RayInfo")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,23 +16,24 @@ GameInfo = NodePath("Game/Info")
 ControlsInfo = NodePath("Controls/Info")
 ViewInfo = NodePath("View Control/Info")
 BodyInfo = NodePath("Body/Info")
+RayInfo = NodePath("RayDebug/Info")
 
-[node name="Game" type="Control" parent="."]
+[node name="Game" type="Control" parent="." unique_id=1324225759]
 anchors_preset = 0
 offset_left = 8.0
 offset_right = 48.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Game"]
-layout_mode = 2
+[node name="Title" type="Label" parent="Game" unique_id=1094519591]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 20
 text = "Game"
 
-[node name="Info" type="Label" parent="Game"]
-layout_mode = 2
+[node name="Info" type="Label" parent="Game" unique_id=765325334]
+layout_mode = 0
 offset_top = 28.0
 offset_right = 129.0
 offset_bottom = 85.0
@@ -41,7 +42,7 @@ text = "Rendering FPS: #
 Physics Tick Rate: #
 Physics Frame Time: #"
 
-[node name="Controls" type="Control" parent="."]
+[node name="Controls" type="Control" parent="." unique_id=755301930]
 anchors_preset = 0
 offset_left = 8.0
 offset_top = 95.0
@@ -49,12 +50,12 @@ offset_right = 48.0
 offset_bottom = 135.0
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Controls"]
-layout_mode = 2
+[node name="Title" type="Label" parent="Controls" unique_id=872213382]
+layout_mode = 0
 theme_override_font_sizes/font_size = 20
 text = "Controls"
 
-[node name="Info" type="Label" parent="Controls"]
+[node name="Info" type="Label" parent="Controls" unique_id=1486842556]
 layout_mode = 0
 offset_top = 28.0
 offset_right = 135.0
@@ -66,7 +67,7 @@ Wish Speed: #
 Jump Pressed: ?
 Duck Pressed: ?"
 
-[node name="View Control" type="Control" parent="."]
+[node name="View Control" type="Control" parent="." unique_id=500169328]
 anchors_preset = 0
 offset_left = 8.0
 offset_top = 232.0
@@ -74,12 +75,12 @@ offset_right = 48.0
 offset_bottom = 272.0
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="View Control"]
-layout_mode = 2
+[node name="Title" type="Label" parent="View Control" unique_id=1595001330]
+layout_mode = 0
 theme_override_font_sizes/font_size = 20
 text = "View Control"
 
-[node name="Info" type="Label" parent="View Control"]
+[node name="Info" type="Label" parent="View Control" unique_id=726848178]
 layout_mode = 0
 offset_top = 28.0
 offset_right = 114.0
@@ -88,7 +89,24 @@ theme_override_font_sizes/font_size = 12
 text = "View Angles: (#, #, #)
 View Offset: #"
 
-[node name="Body" type="Control" parent="."]
+[node name="RayDebug" type="Control" parent="." unique_id=648015740]
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 618.0
+offset_right = 56.0
+offset_bottom = 618.0
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="RayDebug" unique_id=1723027900]
+layout_mode = 0
+offset_left = 503.0
+offset_top = -128.0
+offset_right = 618.0
+offset_bottom = -106.0
+theme_override_font_sizes/font_size = 12
+text = "Element in Ray: #"
+
+[node name="Body" type="Control" parent="." unique_id=666209754]
 anchors_preset = 0
 offset_left = 8.0
 offset_top = 309.0
@@ -96,13 +114,13 @@ offset_right = 48.0
 offset_bottom = 349.0
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Body"]
-layout_mode = 2
+[node name="Title" type="Label" parent="Body" unique_id=173645739]
+layout_mode = 0
 theme_override_font_sizes/font_size = 20
 text = "Body
 "
 
-[node name="Info" type="Label" parent="Body"]
+[node name="Info" type="Label" parent="Body" unique_id=959139891]
 layout_mode = 0
 offset_top = 28.0
 offset_right = 59.0
@@ -113,7 +131,8 @@ Speed: # m/s (# u/s)
 Ducking: ?
 Ducked: ?"
 
-[node name="Attribution" type="RichTextLabel" parent="."]
+[node name="Attribution" type="RichTextLabel" parent="." unique_id=82645062]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0

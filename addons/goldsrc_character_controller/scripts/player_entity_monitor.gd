@@ -10,12 +10,16 @@ extends Control
 @export var ControlsInfo : Label
 @export var ViewInfo : Label
 @export var BodyInfo : Label
+@export var RayInfo: Label
+
+@export var Ray: RayCast3D
 
 func _process(_delta):
 	_write_game_ui()
 	_write_input_ui()
 	_write_view_ui()
 	_write_body_ui()
+	_write_ray_ui()
 
 func _write_game_ui():
 	var format = "Rendering FPS: %s\nPhysics Tick Rate: %s\nPhysics Frame Time: %s"
@@ -41,3 +45,19 @@ func _write_body_ui():
 	var str = format % [Body.global_position, Body.velocity, round(h_vel.length()), round(h_vel.length() * 39.37), Body.ducking, Body.ducked]
 	BodyInfo.text = str
 	pass
+
+#var held_name: String = ""
+
+func _write_ray_ui():
+	var format = "Element in Ray: %s\n Is 'E' Pressed: %s"
+	#GameEvents.held_object_changed.connect(_on_global_object_changed)
+	
+	var str = format % [Ray.get_collider() ,Input.is_action_pressed("pi_grab")]
+	RayInfo.text = str
+	pass
+
+#func _on_global_object_changed(new_name: String) -> void:
+	#if new_name == "":
+		#held_name = "Nothing"
+	#else:
+		#held_name = new_name	

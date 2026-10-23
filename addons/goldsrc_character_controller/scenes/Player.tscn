@@ -1,41 +1,75 @@
-[gd_scene load_steps=8 format=3 uid="uid://gwunh0jnqjjk"]
+[gd_scene format=3 uid="uid://gwunh0jnqjjk"]
 
 [ext_resource type="PackedScene" uid="uid://copr5bcep1f5b" path="res://addons/goldsrc_character_controller/scenes/PlayerInputComponent.tscn" id="1_srod8"]
-[ext_resource type="Resource" uid="uid://c1hjc38orbiye" path="res://addons/goldsrc_character_controller/resources/default_config.tres" id="2_5rl8c"]
 [ext_resource type="PackedScene" uid="uid://danln6hwvmnnk" path="res://addons/goldsrc_character_controller/scenes/EntityMotionComponent.tscn" id="2_83bak"]
+[ext_resource type="Script" uid="uid://cx62un5vcvi0e" path="res://addons/goldsrc_character_controller/scripts/entity_config.gd" id="2_qobfj"]
 [ext_resource type="PackedScene" uid="uid://dnqjewyut21cd" path="res://addons/goldsrc_character_controller/scenes/EntityBodyComponent.tscn" id="3_st460"]
 [ext_resource type="PackedScene" uid="uid://cplcfn10tis3v" path="res://addons/goldsrc_character_controller/scenes/EntityViewComponent.tscn" id="4_tt081"]
 [ext_resource type="PackedScene" uid="uid://dmqtwg515vvqp" path="res://addons/goldsrc_character_controller/scenes/PlayerCameraComponent.tscn" id="5_yuc8u"]
 [ext_resource type="PackedScene" uid="uid://tpvclehjvudv" path="res://addons/goldsrc_character_controller/scenes/PlayerEntityMonitor.tscn" id="7_dwmci"]
+[ext_resource type="Script" uid="uid://34nvgi1u86r3" path="res://addons/goldsrc_character_controller/scripts/hold_physics_object.gd" id="7_h6o87"]
 
-[node name="Player" type="Node3D"]
+[sub_resource type="Resource" id="Resource_46w01"]
+script = ExtResource("2_qobfj")
+metadata/_custom_type_script = "uid://cx62un5vcvi0e"
 
-[node name="Player Input Component" parent="." node_paths=PackedStringArray("Body", "Move", "View") instance=ExtResource("1_srod8")]
-Config = ExtResource("2_5rl8c")
+[sub_resource type="Resource" id="Resource_qobfj"]
+script = ExtResource("2_qobfj")
+metadata/_custom_type_script = "uid://cx62un5vcvi0e"
+
+[sub_resource type="Resource" id="Resource_h6o87"]
+script = ExtResource("2_qobfj")
+metadata/_custom_type_script = "uid://cx62un5vcvi0e"
+
+[sub_resource type="Resource" id="Resource_nb50m"]
+script = ExtResource("2_qobfj")
+metadata/_custom_type_script = "uid://cx62un5vcvi0e"
+
+[sub_resource type="Resource" id="Resource_yv6qa"]
+script = ExtResource("2_qobfj")
+metadata/_custom_type_script = "uid://cx62un5vcvi0e"
+
+[node name="Player" type="Node3D" unique_id=1755501270]
+
+[node name="Player Input Component" parent="." unique_id=262441498 node_paths=PackedStringArray("Body", "Move", "View") instance=ExtResource("1_srod8")]
+Config = SubResource("Resource_46w01")
 Body = NodePath("../Entity Body Component")
 Move = NodePath("../Entity Motion Component")
 View = NodePath("../Entity View Component")
 
-[node name="Entity Motion Component" parent="." node_paths=PackedStringArray("Body") instance=ExtResource("2_83bak")]
-Config = ExtResource("2_5rl8c")
+[node name="Entity Motion Component" parent="." unique_id=1556377115 node_paths=PackedStringArray("Body") instance=ExtResource("2_83bak")]
+Config = SubResource("Resource_qobfj")
 Body = NodePath("../Entity Body Component")
 
-[node name="Entity Body Component" parent="." instance=ExtResource("3_st460")]
+[node name="Entity Body Component" parent="." unique_id=32819888 instance=ExtResource("3_st460")]
 collision_layer = 2
 platform_on_leave = 1
 safe_margin = 0.002
-Config = ExtResource("2_5rl8c")
+Config = SubResource("Resource_h6o87")
 
-[node name="Entity View Component" parent="." node_paths=PackedStringArray("Body") instance=ExtResource("4_tt081")]
-Config = ExtResource("2_5rl8c")
+[node name="Entity View Component" parent="." unique_id=1431503667 node_paths=PackedStringArray("Body") instance=ExtResource("4_tt081")]
+Config = SubResource("Resource_nb50m")
 Body = NodePath("../Entity Body Component")
 
-[node name="Player Camera Component" parent="." node_paths=PackedStringArray("View") instance=ExtResource("5_yuc8u")]
+[node name="Player Camera Component" parent="." unique_id=1370055147 node_paths=PackedStringArray("View") instance=ExtResource("5_yuc8u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.711, 0)
-Config = ExtResource("2_5rl8c")
+Config = SubResource("Resource_yv6qa")
 View = NodePath("../Entity View Component")
 
-[node name="Player Entity Monitor" parent="." node_paths=PackedStringArray("Controls", "View", "Body") instance=ExtResource("7_dwmci")]
+[node name="Ray" type="RayCast3D" parent="Player Camera Component" unique_id=825683005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038999975, 0)
+target_position = Vector3(0, 0, -2)
+debug_shape_custom_color = Color(0.38431373, 0, 0, 1)
+debug_shape_thickness = 4
+
+[node name="HoldPoint" type="Marker3D" parent="Player Camera Component" unique_id=253415059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
+[node name="Interaction Component" type="Node" parent="Player Camera Component" unique_id=214844732]
+script = ExtResource("7_h6o87")
+
+[node name="Player Entity Monitor" parent="." unique_id=859287642 node_paths=PackedStringArray("Controls", "View", "Body", "Ray") instance=ExtResource("7_dwmci")]
 Controls = NodePath("../Player Input Component")
 View = NodePath("../Entity View Component")
 Body = NodePath("../Entity Body Component")
+Ray = NodePath("../Player Camera Component/Ray")

@@ -20,7 +20,7 @@ enum BunnyhopCapMode {
 @export var STEP_HEIGHT : float = 0.457 ## Maximum height of a stair step. The default value equals 0.457 (or 18 Hammer units/inches).
 
 @export_subgroup("Physics")
-@export var GRAVITY : float = 20.32 ## Speed of gravity. The default value equals 20.320 (or 800 Hammer units/inches).
+@export var GRAVITY : float = 25.32 ## Speed of gravity. The default value equals 20.320 (or 800 Hammer units/inches).
 
 @export_subgroup("Player Dimensions")
 @export var HULL_STANDING_BOUNDS : Vector3 = Vector3(0.813, 1.829, 0.813) ## The dimensions of the player's collision hull while standing. The default dimensions are [0.813, 1.829, 0.813] (or [32, 72, 32] in Hammer units/inches).
@@ -31,7 +31,7 @@ enum BunnyhopCapMode {
 @export_group("Engine Agnostic Variables")
 @export var ACCELERATION : float = 10.0 ## The base acceleration amount that is multiplied by [code]wishspeed[/code] inside of [method _accelerate]. The default value equals 10.
 @export var AIR_ACCELERATION : float = 10.0 ## The base acceleration amount that is multiplied by [code]wishspeed[/code] inside of [method _airaccelerate]. The default value equals 10.
-@export var FRICTION : float = 4.0 ## The multiplier of dropped speed when friction is acting on the player. The default value equals 4.
+@export var FRICTION : float = 8.0 ## The multiplier of dropped speed when friction is acting on the player. The default value equals 4.
 @export var DUCKING_SPEED_MULTIPLIER : float = 0.333; ## The multiplier placed on the player's desired input speed while ducking. The default value equals 0.333.
 @export_subgroup("Bunny-hop Cap")
 @export var BUNNYHOP_CAP_MODE : BunnyhopCapMode = BunnyhopCapMode.NONE ## How the player responds when jumping while past the speed threshold.
@@ -39,7 +39,7 @@ enum BunnyhopCapMode {
 @export var SPEED_DROP_FACTOR : float = 1.1 ## How many times over [code]MAX_SPEED[/code] the player can have when performing a jump.
 
 @export_group("Camera")
-@export var MOUSE_SENSITIVITY : float = 12.0 ## How fast the camera moves in response to player input. The default value equals 15.
+@export var MOUSE_SENSITIVITY : float = 10.0 ## How fast the camera moves in response to player input. The default value equals 15.
 @export var BOB_FREQUENCY : float = 0.008
 @export var BOB_FRACTION : float = 12
 @export var ROLL_ANGLE : float = 0.65

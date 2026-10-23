@@ -12,6 +12,7 @@ var mouse_input : Vector2
 var move_dir : Vector3
 var jump_on : bool
 var duck_on : bool
+var hold_on: bool
 
 func _ready() -> void:
 	Input.set_use_accumulated_input(false) # Disable accumulated input for precise inputs.
